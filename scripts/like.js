@@ -1,4 +1,4 @@
-/* этот скрипт использует такие имена классов:
+﻿/* этот скрипт использует такие имена классов:
 ✦ like-icon — для svg-иконки анимированного сердца
 ✦ card__like-button — для кнопки Like рядом с иконкой
 ✦ card__icon-button — для кнопки, оборачивающей иконку
@@ -22,7 +22,8 @@ likeButtonArray.forEach((button, index) => {
 });
 
 function toggleIsLiked(heart, button) {
-  heart.classList.toggle('is-liked');
+  const liked = heart.classList.toggle('is-liked');
+  heart.closest('button').setAttribute('aria-pressed', liked);
   setButtonText(heart, button);
 }
 
@@ -30,12 +31,12 @@ function setButtonText(heart, button) {
   if ([...heart.classList].includes('is-liked')) {
     setTimeout(
       () => (button.querySelector('.button__text').textContent = 'Unlike'),
-      500
+      500,
     );
   } else {
     setTimeout(
       () => (button.querySelector('.button__text').textContent = 'Like'),
-      500
+      500,
     );
   }
 }
