@@ -2,10 +2,8 @@
 ✦ like-icon — для svg-иконки анимированного сердца
 ✦ card__like-button — для кнопки Like рядом с иконкой
 ✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
 ✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
 ✦ button__text — для обозначения текстового элемента внутри кнопки
-Если эти классы поменять в HTML, скрипт перестанет работать. Будьте аккуратны.
 */
 
 const likeHeartArray = document.querySelectorAll('.like-icon');
@@ -19,10 +17,14 @@ iconButtonArray.forEach((iconButton, index) => {
 
 likeButtonArray.forEach((button, index) => {
   button.onclick = () => toggleIsLiked(likeHeartArray[index], button);
+  button.addEventListener('pointerleave', () => {
+    button.classList.remove('is-unliked');
+  });
 });
 
 function toggleIsLiked(heart, button) {
   const liked = heart.classList.toggle('is-liked');
+  button.classList.toggle('is-unliked', !liked && button.matches(':hover'));
   heart.closest('button').setAttribute('aria-pressed', liked);
   setButtonText(heart, button);
 }

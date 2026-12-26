@@ -7,7 +7,7 @@
   background-size: cover;
   background-attachment: fixed;
   color: var(--accent-color, #000);
-  font-family: var(--main-font, sans-serif);
+  font-family: var(--main-font, sans-serif), serif;
   font-size: 18px;
   font-variation-settings: 'wght' var(--text-weight, 400);
   line-height: 1.167;
@@ -28,7 +28,7 @@
 .card__label,
 .button,
 .dialog {
-  font-family: var(--accent-font, monospace);
+  font-family: var(--accent-font, monospace), serif;
   font-size: 14px;
 }
 .header {
@@ -155,8 +155,8 @@
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.5s ease-in-out;
-}
-.button:hover::before {
+}  .button:hover:not(.is-unliked)::before,
+.card__icon-button[aria-pressed="true"] + .card__like-button::before {
   transform: scaleX(1);
 }
 .button__text,

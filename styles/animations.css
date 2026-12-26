@@ -13,9 +13,11 @@
 .heart {
   transform-origin: center;
 }
-.like-icon:hover .core,
-.like-icon:hover .main-body {
-  fill: var(--contour-color);
+@media (hover: hover) {
+  .like-icon:hover .core,
+  .like-icon:hover .main-body {
+    fill: var(--contour-color);
+  }
 }
 .like-icon:is(:hover, :active, .is-liked) .core {
   transition-delay: 0s;
